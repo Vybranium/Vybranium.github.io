@@ -1,5 +1,5 @@
 /* ==========================================================================
-   myfryll Portfolio — Obsidian Dark Editorial Design System
+   Юсуф Portfolio — Obsidian Dark Editorial Design System
    ========================================================================== */
 
 :root {
@@ -433,12 +433,16 @@ footer {
   background: rgba(255, 255, 255, 0.05);
 }
 
-.mobile-link--muted {
-  color: var(--text-secondary);
+.mobile-link--telegram {
+  color: #BFDBFE;
   margin-top: 6px;
   border-top: 1px solid var(--border);
   border-radius: 0;
   padding-top: 14px;
+}
+
+.mobile-link--muted {
+  color: var(--text-secondary);
 }
 
 /* Hero Section */
@@ -1237,6 +1241,22 @@ footer {
   box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.12);
 }
 
+.brief-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.brief-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.brief-card__actions #send-telegram-btn {
+  flex: 1;
+}
+
 .brief-preview {
   margin: 0;
   padding: 14px 16px;
@@ -1711,6 +1731,16 @@ footer {
 
   .brief-card {
     padding: 20px;
+  }
+
+  .brief-actions,
+  .brief-card__actions {
+    flex-direction: column;
+  }
+
+  .brief-actions .btn,
+  .brief-card__actions .btn {
+    width: 100%;
   }
 
   .footer-inner {

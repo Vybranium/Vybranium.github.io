@@ -143,13 +143,14 @@
   const ideaInput = document.getElementById('brief-idea');
   const previewEl = document.getElementById('brief-preview');
   const copyBtn = document.getElementById('copy-brief-btn');
+  const sendTelegramBtn = document.getElementById('send-telegram-btn');
 
   let selectedTask = 'Сайт / лендинг';
 
   const buildMessage = () => {
     const idea = (ideaInput?.value || '').trim();
     const lines = [
-      'Привет, myfryll!',
+      'Привет, Юсуф!',
       `Интересует: ${selectedTask}.`
     ];
     if (idea) {
@@ -160,8 +161,12 @@
   };
 
   const renderBrief = () => {
+    const msg = buildMessage();
     if (previewEl) {
-      previewEl.textContent = buildMessage();
+      previewEl.textContent = msg;
+    }
+    if (sendTelegramBtn) {
+      sendTelegramBtn.href = `https://t.me/aeerendil?text=${encodeURIComponent(msg)}`;
     }
   };
 
