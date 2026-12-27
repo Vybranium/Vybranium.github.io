@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>myfryll — веб-разработка, Telegram-боты и автоматизация</title>
+  <meta name="description" content="Портфолио myfryll: лендинги, сайты-визитки, интерактивные веб-интерфейсы, Telegram-боты на Python (aiogram) и автоматизация задач. Живые демо-сайты.">
+  <meta property="og:title" content="myfryll — веб-разработка, Telegram-боты и автоматизация">
+  <meta property="og:description" content="Портфолио с живыми демо-сайтами: ШИНОМОНТАЖ 24 и AUTO-GEO. Сайты на HTML/CSS/JS, боты на Python (aiogram), автоматизация задач.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vybranium.github.io/">
+  <meta name="theme-color" content="#090A0F">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23090A0F'/%3E%3Crect x='1' y='1' width='34' height='34' rx='9' fill='none' stroke='%2360A5FA' stroke-opacity='0.35'/%3E%3Cpath d='M13.5 12L8.5 18L13.5 24M22.5 12L27.5 18L22.5 24M19.8 10.5L16.2 25.5' stroke='%2360A5FA' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="bg-layer" aria-hidden="true">
+    <div class="bg-glow bg-glow--one"></div>
+    <div class="bg-glow bg-glow--two"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <!-- Sticky Glass Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="myfryll — наверх">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 7L4 12L9 17"/>
+            <path d="M15 7L20 12L15 17"/>
+            <path d="M13.5 5.5L10.5 18.5"/>
+          </svg>
+        </span>
+        <span class="brand-name">myfryll</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#projects" class="nav-link">Примеры работ</a>
+        <a href="#services" class="nav-link">Услуги</a>
+        <a href="#process" class="nav-link">Как работаю</a>
+        <a href="#brief" class="nav-link">Обсудить задачу</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#brief" class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Открыт к заказам</span>
+        </a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu">
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"/>
+            <line x1="18" y1="6" x2="6" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <div class="container mobile-menu__inner">
+        <a href="#projects" class="mobile-link">Примеры работ</a>
+        <a href="#services" class="mobile-link">Услуги</a>
+        <a href="#process" class="mobile-link">Как работаю</a>
+        <a href="#brief" class="mobile-link">Обсудить задачу</a>
+        <a href="https://github.com/Vybranium" target="_blank" rel="noopener noreferrer" class="mobile-link mobile-link--muted">
+          GitHub (Vybranium)
+          <svg class="icon icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17L17 7"/>
+            <path d="M7 7h10v10"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow">
+            <svg class="icon icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="4 17 10 11 4 5"/>
+              <line x1="12" y1="19" x2="20" y2="19"/>
+            </svg>
+            <span>Веб-разработка · Telegram-боты · Python</span>
+          </div>
+
+          <h1 id="hero-title" class="hero-title">
+            Привет, я <span class="text-gradient">myfryll</span>.<br>
+            Воплощаю идеи в&nbsp;работающие цифровые решения
+          </h1>
+
+          <p class="hero-lead">
+            От лендингов и сайтов-визиток до Telegram-ботов на Python (aiogram) и инструментов автоматизации. Чистый код, адаптив под смартфоны и ПК, понятные сроки.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn--primary">
+              <span>Смотреть примеры работ</span>
+              <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+              </svg>
+            </a>
+            <a href="#brief" class="btn btn--secondary">
+              <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+              <span>Собрать сообщение для ЛС</span>
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <div class="hero-meta__item">
+              <svg class="icon icon--xs text-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              <span>Адаптив под ПК и смартфоны</span>
+            </div>
+            <div class="hero-meta__item">
+              <svg class="icon icon--xs text-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 8v4l2.5 2.5"/>
+              </svg>
+              <span>Согласование цены и сроков до старта</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bento / Stack Overview Card -->
+        <aside class="hero-card" aria-label="Ключевой стек и демо-проекты">
+          <div class="hero-card__top">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="mono-label">stack.overview</span>
+          </div>
+
+          <div class="stack-list">
+            <div class="stack-row">
+              <div class="stack-row__icon stack-row__icon--blue" aria-hidden="true">
+                <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2"/>
+                  <line x1="8" y1="21" x2="16" y2="21"/>
+                  <line x1="12" y1="17" x2="12" y2="21"/>
+                </svg>
+              </div>
+              <div class="stack-row__body">
+                <div class="stack-row__title">Web</div>
+                <div class="stack-row__sub mono">HTML5 / CSS3 / JavaScript</div>
+              </div>
+              <span class="stack-row__badge">Frontend</span>
+            </div>
+
+            <div class="stack-row">
+              <div class="stack-row__icon stack-row__icon--cyan" aria-hidden="true">
+                <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 8V4H8"/>
+                  <rect x="4" y="8" width="16" height="12" rx="2"/>
+                  <path d="M2 14h2"/>
+                  <path d="M20 14h2"/>
+                  <path d="M15 13v2"/>
+                  <path d="M9 13v2"/>
+                </svg>
+              </div>
+              <div class="stack-row__body">
+                <div class="stack-row__title">Bots</div>
+                <div class="stack-row__sub mono">Python / aiogram / API</div>
+              </div>
+              <span class="stack-row__badge">Telegram</span>
+            </div>
+
+            <div class="stack-row">
+              <div class="stack-row__icon stack-row__icon--indigo" aria-hidden="true">
+                <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3"/>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/>
+                </svg>
+              </div>
+              <div class="stack-row__body">
+                <div class="stack-row__title">Automation</div>
+                <div class="stack-row__sub mono">Скрипты / Данные / Таблицы</div>
+              </div>
+              <span class="stack-row__badge">Python</span>
+            </div>
+          </div>
+
+          <a href="#projects" class="hero-card__footer">
+            <div class="hero-card__stat">
+              <span class="hero-card__dot" aria-hidden="true"></span>
+              <span><strong>2 живых демо-сайта</strong> — открыть превью</span>
+            </div>
+            <svg class="icon icon--sm hero-card__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="7" y1="17" x2="17" y2="7"/>
+              <polyline points="7 7 17 7 17 17"/>
+            </svg>
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker mono">01 / портфолио</div>
+          <h2 id="projects-title" class="section-title">Примеры работ</h2>
+          <p class="section-subtitle">
+            Интерактивные веб-проекты с адаптивной версткой под компьютеры и смартфоны. Можно открыть отдельно или протестировать прямо в окне предпросмотра.
+          </p>
+        </div>
+
+        <!-- Explicit Demo-Site Callout Notice -->
+        <div class="demo-notice reveal" role="note" aria-label="Уведомление о демонстрационном характере сайтов">
+          <div class="demo-notice__icon" aria-hidden="true">
+            <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="16" x2="12" y2="12"/>
+              <line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+          </div>
+          <div class="demo-notice__content">
+            <span class="demo-badge demo-badge--solid">Демо-сайты</span>
+            <p class="demo-notice__text">
+              Все представленные работы — демонстрационные сайты (демо-проекты). Они созданы, чтобы вживую показать уровень дизайна, адаптивной верстки и интерактивности. Калькуляторы, фильтры, поиск и корзина полностью работают в браузере, но формы заявок не отправляют реальные заказы.
+            </p>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: SHINOMONTAZH 24 -->
+          <article class="project-card reveal">
+            <div class="browser-frame">
+              <div class="browser-bar">
+                <div class="window-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="browser-url mono">
+                  <svg class="icon icon--xxs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="3" y="11" width="18" height="11" rx="2"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                  </svg>
+                  <span>vybranium.github.io/shinomontazh-24</span>
+                </div>
+                <span class="demo-badge">Демо-сайт</span>
+              </div>
+              <button
+                type="button"
+                class="browser-viewport js-open-preview"
+                data-preview-url="https://vybranium.github.io/shinomontazh-24/"
+                data-preview-title="ШИНОМОНТАЖ 24"
+                data-preview-subtitle="vybranium.github.io/shinomontazh-24"
+                aria-label="Открыть интерактивное превью ШИНОМОНТАЖ 24"
+              >
+                <img src="./assets/preview-shinomontazh.jpg" alt="Превью демо-сайта ШИНОМОНТАЖ 24 — лендинг круглосуточного шиномонтажа" width="1280" height="800" loading="eager">
+                <span class="viewport-overlay" aria-hidden="true">
+                  <span class="viewport-overlay__pill">
+                    <svg class="icon icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="5 3 19 12 5 21 5 3"/>
+                    </svg>
+                    Интерактивное превью
+                  </span>
+                </span>
+              </button>
+            </div>
+
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-type">Демо-сайт · Коммерческий лендинг</span>
+              </div>
+              <h3 class="project-title">ШИНОМОНТАЖ 24</h3>
+              <p class="project-desc">
+                Круглосуточный выездной и стационарный шиномонтаж. Конверсионный лендинг для локального бизнеса с акцентом на понятный расчёт цены и быструю заявку.
+              </p>
+
+              <ul class="feature-list">
+                <li>
+                  <svg class="icon icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  Калькулятор стоимости
+                </li>
+                <li>
+                  <svg class="icon icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  Каталог услуг и прайс
+                </li>
+                <li>
+                  <svg class="icon icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  Модальная запись
+                </li>
+                <li>
+                  <svg class="icon icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  Адаптив под мобильные
+                </li>
+              </ul>
+
+              <div class="tag-row">
+                <span class="tech-tag mono">HTML5</span>
+                <span class="tech-tag mono">CSS3</span>
+                <span class="tech-tag mono">JavaScript</span>
+              </div>
+
+              <div class="project-actions">
+                <a href="https://vybranium.github.io/shinomontazh-24/" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">
+                  <span>Открыть демо</span>
+                  <svg class="icon icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="7" y1="17" x2="17" y2="7"/>
+                    <polyline points="7 7 17 7 17 17"/>
+                  </svg>
+                </a>
+                <button
+                  type="button"
+                  class="btn btn--secondary btn--sm js-open-preview"
+                  data-preview-url="https://vybranium.github.io/shinomontazh-24/"
+                  data-preview-title="ШИНОМОНТАЖ 24"
+                  data-preview-subtitle="vybranium.github.io/shinomontazh-24"
+                >
+                  <svg class="icon icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="3" width="20" height="14" rx="2"/>
+                    <line x1="8" y1="21" x2="16" y2="21"/>
+                    <line x1="12" y1="17" x2="12" y2="21"/>
+                  </svg>
+                  <span>Превью здесь</span>
+                </button>
+                <a href="https://github.com/Vybranium/shinomontazh-24" target="_blank" rel="noopener noreferrer" class="link-subtle" aria-label="Исходный код ШИНОМОНТАЖ 24 на GitHub">
+                  <svg class="icon icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="16 18 22 12 16 6"/>
+                    <polyline points="8 6 2 12 8 18"/>
+                  </svg>
+                  <span>Код</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: AUTO-GEO -->
+          <article class="project-card reveal">
+            <div class="browser-frame">
+              <div class="browser-bar">
+                <div class="window-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="browser-url mono">
+                  <svg class="icon icon--xxs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="3" y="11" width="18" height="11" rx="2"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                  </svg>
+                  <span>vybranium.github.io/auto-geo</span>
+                </div>
+                <span class="demo-badge">Демо-сайт</span>
+              </div>
+              <button
+                type="button"
+                class="browser-viewport js-open-preview"
+                data-preview-url="https://vybranium.github.io/auto-geo/"
+                data-preview-title="AUTO-GEO"
+                data-preview-subtitle="vybranium.github.io/auto-geo"
+                aria-label="Открыть интерактивное превью AUTO-GEO"
+              >
+                <img src="./assets/preview-auto-geo.jpg" alt="Превью демо-сайта AUTO-GEO — интернет-магазин автозапчастей с каталогом и корзиной" width="1280" height="800" loading="eager">
+                <span class="viewport-overlay" aria-hidden="true">
+                  <span class="viewport-overlay__pill">
+                    <svg class="icon icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polygon points="5 3 19 12 5 21 5 3"/>
+                    </svg>
+                    Интерактивное превью
+                  </span>
+                </span>
+              </button>
+            </div>
+
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-type">Демо-сайт · Интернет-магазин / SPA</span>
+              </div>
+              <h3 class="project-title">AUTO-GEO</h3>
+              <p class="project-desc">
+                Редизайн-прототип интернет-магазина автозапчастей с многоэкранной навигацией, каталогом, фильтрами и полноценной корзиной на чистом JS.
+              </p>
+
+              <ul class="feature-list">
+                <li>
+                  <svg class="icon icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  Каталог и фильтры
+                </li>
+                <li>
+                  <svg class="icon icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  Живой поиск
+                </li>
+                <li>
+                  <svg class="icon icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  Выдвижная корзина
+                </li>
+                <li>
+                  <svg class="icon icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  Карточки товаров и B2B
+                </li>
+              </ul>
+
+              <div class="tag-row">
+                <span class="tech-tag mono">HTML5</span>
+                <span class="tech-tag mono">CSS3</span>
+                <span class="tech-tag mono">JavaScript</span>
+                <span class="tech-tag mono">SPA</span>
+              </div>
+
+              <div class="project-actions">
+                <a href="https://vybranium.github.io/auto-geo/" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">
+                  <span>Открыть демо</span>
+                  <svg class="icon icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="7" y1="17" x2="17" y2="7"/>
+                    <polyline points="7 7 17 7 17 17"/>
+                  </svg>
+                </a>
+                <button
+                  type="button"
+                  class="btn btn--secondary btn--sm js-open-preview"
+                  data-preview-url="https://vybranium.github.io/auto-geo/"
+                  data-preview-title="AUTO-GEO"
+                  data-preview-subtitle="vybranium.github.io/auto-geo"
+                >
+                  <svg class="icon icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="3" width="20" height="14" rx="2"/>
+                    <line x1="8" y1="21" x2="16" y2="21"/>
+                    <line x1="12" y1="17" x2="12" y2="21"/>
+                  </svg>
+                  <span>Превью здесь</span>
+                </button>
+                <a href="https://github.com/Vybranium/auto-geo" target="_blank" rel="noopener noreferrer" class="link-subtle" aria-label="Исходный код AUTO-GEO на GitHub">
+                  <svg class="icon icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="16 18 22 12 16 6"/>
+                    <polyline points="8 6 2 12 8 18"/>
+                  </svg>
+                  <span>Код</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section section--tinted" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker mono">02 / услуги</div>
+          <h2 id="services-title" class="section-title">Чем могу помочь</h2>
+          <p class="section-subtitle">
+            Берусь как за небольшие точечные задачи, так и за создание готового проекта с нуля — от идеи и прототипа до публикации.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div class="service-icon service-icon--blue" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="2" y1="12" x2="22" y2="12"/>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
+            </div>
+            <h3 class="service-title">Разработка сайтов</h3>
+            <ul class="service-list">
+              <li>Лендинги, сайты-визитки и небольшие сайты для бизнеса.</li>
+              <li>HTML, CSS, JavaScript.</li>
+              <li>Адаптивная верстка под компьютеры и смартфоны.</li>
+              <li>Интерактивные элементы и простые браузерные игры.</li>
+              <li>Доработка существующих сайтов.</li>
+            </ul>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon service-icon--cyan" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 8V4H8"/>
+                <rect x="4" y="8" width="16" height="12" rx="2"/>
+                <path d="M2 14h2"/>
+                <path d="M20 14h2"/>
+                <path d="M15 13v2"/>
+                <path d="M9 13v2"/>
+              </svg>
+            </div>
+            <h3 class="service-title">Telegram-боты</h3>
+            <ul class="service-list">
+              <li>Боты для автоматизации рутинных задач.</li>
+              <li>Формы заявок и обратной связи.</li>
+              <li>Боты поддержки и уведомлений.</li>
+              <li>Интеграция с API и базами данных.</li>
+              <li>Разработка на Python (aiogram).</li>
+            </ul>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon service-icon--indigo" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6"/>
+                <polyline points="8 6 2 12 8 18"/>
+                <line x1="14" y1="4" x2="10" y2="20"/>
+              </svg>
+            </div>
+            <h3 class="service-title">Python и автоматизация</h3>
+            <ul class="service-list">
+              <li>Скрипты для обработки данных.</li>
+              <li>Автоматизация повторяющихся действий.</li>
+              <li>Работа с API, файлами и таблицами.</li>
+              <li>Небольшие технические инструменты под конкретные задачи.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="section" id="process" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-kicker mono">03 / процесс</div>
+          <h2 id="process-title" class="section-title">Как работаю</h2>
+          <p class="section-subtitle">
+            Прозрачный процесс без сюрпризов по срокам и бюджету.
+          </p>
+        </div>
+
+        <div class="process-grid">
+          <article class="process-card reveal">
+            <span class="process-num mono">01</span>
+            <h3 class="process-title">Обсуждение и решение</h3>
+            <p class="process-desc">Обсуждаю задачу и предлагаю решение.</p>
+          </article>
+
+          <article class="process-card reveal">
+            <span class="process-num mono">02</span>
+            <h3 class="process-title">Стоимость и сроки</h3>
+            <p class="process-desc">Согласовываю стоимость и сроки до начала работы.</p>
+          </article>
+
+          <article class="process-card reveal">
+            <span class="process-num mono">03</span>
+            <h3 class="process-title">Результат и правки</h3>
+            <p class="process-desc">Показываю результат и учитываю обоснованные правки.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collaboration & Brief Builder -->
+    <section class="section section--tinted" id="brief" aria-labelledby="brief-title">
+      <div class="container brief-grid">
+        <div class="brief-intro reveal">
+          <div class="section-kicker mono">04 / сотрудничество</div>
+          <h2 id="brief-title" class="section-title">Открыт к сотрудничеству</h2>
+          <p class="brief-lead">
+            Опишите задачу в личных сообщениях — обсудим реализацию, сроки и стоимость.
+          </p>
+
+          <div class="brief-notes">
+            <div class="brief-note">
+              <svg class="icon icon--sm text-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <polyline points="9 12 11 14 15 10"/>
+              </svg>
+              <span>Без скрытых условий: фиксируем объём и цену до начала работы.</span>
+            </div>
+            <div class="brief-note">
+              <svg class="icon icon--sm text-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="5" y="2" width="14" height="20" rx="2"/>
+                <line x1="12" y1="18" x2="12.01" y2="18"/>
+              </svg>
+              <span>Справа можно в один клик собрать готовый шаблон сообщения для ЛС.</span>
+            </div>
+          </div>
+
+          <a href="https://github.com/Vybranium" target="_blank" rel="noopener noreferrer" class="btn btn--secondary">
+            <svg class="icon icon--sm" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+            <span>Профиль GitHub (Vybranium)</span>
+            <svg class="icon icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="7" y1="17" x2="17" y2="7"/>
+              <polyline points="7 7 17 7 17 17"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="brief-card reveal">
+          <div class="brief-card__header">
+            <h3 class="brief-card__title">Быстрый шаблон для сообщения в ЛС</h3>
+            <span class="mono-label">draft.txt</span>
+          </div>
+
+          <div class="brief-field">
+            <span class="brief-label">Что нужно сделать</span>
+            <div class="chip-group" role="radiogroup" aria-label="Тип задачи">
+              <button type="button" class="chip is-active" data-task="Сайт / лендинг" aria-pressed="true">Сайт / лендинг</button>
+              <button type="button" class="chip" data-task="Telegram-бот" aria-pressed="false">Telegram-бот</button>
+              <button type="button" class="chip" data-task="Python / автоматизация" aria-pressed="false">Python / автоматизация</button>
+              <button type="button" class="chip" data-task="Доработка сайта" aria-pressed="false">Доработка сайта</button>
+            </div>
+          </div>
+
+          <div class="brief-field">
+            <label for="brief-idea" class="brief-label">Коротко о задаче <span class="label-muted">(необязательно)</span></label>
+            <textarea
+              id="brief-idea"
+              class="brief-input"
+              rows="2"
+              maxlength="320"
+              placeholder="Например: нужен лендинг для автосервиса с калькулятором цены и формой заявки"
+            ></textarea>
+          </div>
+
+          <div class="brief-field">
+            <span class="brief-label">Готовый текст</span>
+            <pre class="brief-preview" id="brief-preview"></pre>
+          </div>
+
+          <button type="button" class="btn btn--primary btn--full" id="copy-brief-btn">
+            <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            <span>Скопировать сообщение</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#top" class="brand brand--sm">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 7L4 12L9 17"/>
+              <path d="M15 7L20 12L15 17"/>
+              <path d="M13.5 5.5L10.5 18.5"/>
+            </svg>
+          </span>
+          <span class="brand-name">myfryll</span>
+        </a>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <span class="footer-copy">Веб-разработка, Telegram-боты и автоматизация</span>
+      </div>
+
+      <div class="footer-right">
+        <span class="footer-demo-note">Сайты в разделе портфолио являются демонстрационными проектами</span>
+        <a href="https://github.com/Vybranium" target="_blank" rel="noopener noreferrer" class="footer-link">
+          GitHub
+          <svg class="icon icon--xxs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="7" y1="17" x2="17" y2="7"/>
+            <polyline points="7 7 17 7 17 17"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Live Preview Modal -->
+  <div class="preview-modal" id="preview-modal" role="dialog" aria-modal="true" aria-labelledby="preview-modal-title" hidden>
+    <div class="preview-modal__backdrop" data-close-modal></div>
+    <div class="preview-modal__panel">
+      <div class="preview-modal__bar">
+        <div class="preview-modal__info">
+          <span class="demo-badge demo-badge--solid">Демо-сайт</span>
+          <div class="preview-modal__titles">
+            <h3 id="preview-modal-title" class="preview-modal__title">Превью</h3>
+            <span id="preview-modal-url" class="preview-modal__url mono"></span>
+          </div>
+        </div>
+
+        <div class="preview-modal__controls">
+          <div class="viewport-switch" role="group" aria-label="Размер экрана предпросмотра">
+            <button type="button" class="viewport-btn is-active" data-mode="desktop" aria-pressed="true">
+              <svg class="icon icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="3" width="20" height="14" rx="2"/>
+                <line x1="8" y1="21" x2="16" y2="21"/>
+                <line x1="12" y1="17" x2="12" y2="21"/>
+              </svg>
+              <span>ПК</span>
+            </button>
+            <button type="button" class="viewport-btn" data-mode="mobile" aria-pressed="false">
+              <svg class="icon icon--xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="5" y="2" width="14" height="20" rx="2"/>
+                <line x1="12" y1="18" x2="12.01" y2="18"/>
+              </svg>
+              <span>390px</span>
+            </button>
+          </div>
+
+          <a href="#" id="preview-modal-external" target="_blank" rel="noopener noreferrer" class="btn btn--secondary btn--xs" aria-label="Открыть демо-сайт в новой вкладке">
+            <span class="preview-modal__external-text">В новой вкладке</span>
+            <svg class="icon icon--xxs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="7" y1="17" x2="17" y2="7"/>
+              <polyline points="7 7 17 7 17 17"/>
+            </svg>
+          </a>
+
+          <button type="button" class="modal-close" id="preview-modal-close" aria-label="Закрыть предпросмотр" data-close-modal>
+            <svg class="icon icon--sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="6" y1="6" x2="18" y2="18"/>
+              <line x1="18" y1="6" x2="6" y2="18"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="preview-modal__stage" id="preview-stage">
+        <div class="preview-loading" id="preview-loading" aria-hidden="true">
+          <span class="spinner"></span>
+          <span>Загрузка демо-сайта…</span>
+        </div>
+        <div class="preview-frame-wrap is-desktop" id="preview-frame-wrap">
+          <iframe id="preview-iframe" title="Интерактивное превью демо-сайта" loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <svg class="icon icon--xs text-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"/>
+    </svg>
+    <span id="toast-text">Сообщение скопировано</span>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
